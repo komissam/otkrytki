@@ -882,7 +882,8 @@ async function prepareDownload(format,scene,key) {
     }
     const link=$('readyDownload');
     link.href=url;
-    link.download=filename;
+    if (url.startsWith('blob:')) link.download=filename;
+    else link.removeAttribute('download');
     link.hidden=false;
     $('exportStatus').textContent='';
   } catch(error) {
