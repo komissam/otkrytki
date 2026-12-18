@@ -810,7 +810,7 @@ const downloadWorker = 'serviceWorker' in navigator && 'caches' in window
   : Promise.resolve(null);
 
 function discardDownload(url) {
-  if (url.startsWith('blob:')) {
+  if (url?.startsWith('blob:')) {
     URL.revokeObjectURL(url);
   } else if (url) {
     caches.open(downloadCacheName).then(cache => cache.delete(url)).catch(() => {});
