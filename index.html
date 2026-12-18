@@ -802,41 +802,6 @@ async function makePdf(kind,scene) {
   return buildPdf(objects);
 }
 
-const downloadCacheName = 'otkrytki-downloads-v1';
-const downloadWorker = 'serviceWorker' in navigator && 'caches' in window
-  ? navigator.serviceWorker.register('./download-sw.js')
-      .then(registration => registration.active || navigator.serviceWorker.controller)
-      .catch(() => null)
-  : Promise.resolve(null);
-
-function discardDownload(url) {
-  if (url?.startsWith('blob:')) {
-    URL.revokeObjectURL(url);
-  } else if (url) {
-    caches.open(downloadCacheName).then(cache => cache.delete(url)).catch(() => {});
-  }
-}
-
-async function makeDownloadUrl(blob, filename) {
-  await downloadWorker;
-  if (navigator.serviceWorker?.controller) {
-    const url = new URL('./_download/' + crypto.randomUUID() + '/' + filename, location.href);
-    try {
-      const cache = await caches.open(downloadCacheName);
-      await cache.put(url, new Response(blob, {headers: {
-        'Content-Type': 'application/octet-stream',
-        'Content-Disposition': 'attachment; filename="' + filename + '"',
-        'Cache-Control': 'no-store',
-        'X-Download-Created': String(Date.now()),
-      }}));
-      return url.href;
-    } catch (error) {
-      console.warn('Download cache unavailable', error);
-    }
-  }
-  return URL.createObjectURL(new Blob([blob], {type:'application/octet-stream'}));
-}
-
 function scheduleDownload(scene,draft) {
   const format=selectedFormat;
   const key=scene && format ? JSON.stringify([
@@ -849,8 +814,10 @@ function scheduleDownload(scene,draft) {
   clearTimeout(downloadTimer);
   const link=$('readyDownload');
   const previous=link.getAttribute('href');
-  discardDownload(previous);
+  if (previous) URL.revokeObjectURL(previous);
   link.removeAttribute('href');
+  link.onclick=null;
+  link.textContent='Скачать готовый файл';
   link.hidden=true;
   $('exportStatus').textContent=key?'Подготавливаем файл…':'';
   if (key) downloadTimer=setTimeout(()=>prepareDownload(format,scene,key),150);
@@ -875,17 +842,34 @@ async function prepareDownload(format,scene,key) {
       filename=format==='home'?'otkrytka-A4.pdf':'otkrytka-A6-CMYK.pdf';
     }
     if (downloadKey!==key) return;
-    const url=await makeDownloadUrl(blob,filename);
-    if (downloadKey!==key) {
-      discardDownload(url);
-      return;
-    }
     const link=$('readyDownload');
-    link.href=url;
-    if (url.startsWith('blob:')) link.download=filename;
-    else link.removeAttribute('download');
+    link.href=URL.createObjectURL(blob);
+    link.download=filename;
     link.hidden=false;
     $('exportStatus').textContent='';
+    if (/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) || window.self !== window.top) {
+      const file = new File([blob], filename, {type:blob.type});
+      const shareData = {files:[file]};
+      const openInBrowser = 'Если файл не скачивается, в меню приложения выберите «Открыть в браузере» и скачайте открытку там';
+      if (navigator.share && navigator.canShare?.(shareData)) {
+        link.textContent='Сохранить открытку';
+        link.onclick=async event=>{
+          event.preventDefault();
+          try {
+            await navigator.share(shareData);
+          } catch (error) {
+            if (error.name !== 'AbortError' && downloadKey === key) {
+              $('exportStatus').textContent=openInBrowser;
+            }
+          }
+        };
+        $('exportStatus').textContent=format==='web'
+          ? 'Нажмите «Сохранить открытку». В меню телефона можно сохранить изображение в галерею или в Файлы'
+          : 'Нажмите «Сохранить открытку» и сохраните PDF в Файлы телефона. На iPhone выберите «Сохранить в Файлы». На Android выберите сохранение в файлы, если этот пункт есть';
+      } else {
+        $('exportStatus').textContent=(format==='web'?'':'Для печати сохраните PDF в Файлы или Загрузки телефона. ') + openInBrowser;
+      }
+    }
   } catch(error) {
     if (downloadKey!==key) return;
     console.error(error);
