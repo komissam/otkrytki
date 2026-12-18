@@ -802,6 +802,41 @@ async function makePdf(kind,scene) {
   return buildPdf(objects);
 }
 
+const downloadCacheName = 'otkrytki-downloads-v1';
+const downloadWorker = 'serviceWorker' in navigator && 'caches' in window
+  ? navigator.serviceWorker.register('./download-sw.js')
+      .then(registration => registration.active || navigator.serviceWorker.controller)
+      .catch(() => null)
+  : Promise.resolve(null);
+
+function discardDownload(url) {
+  if (url.startsWith('blob:')) {
+    URL.revokeObjectURL(url);
+  } else if (url) {
+    caches.open(downloadCacheName).then(cache => cache.delete(url)).catch(() => {});
+  }
+}
+
+async function makeDownloadUrl(blob, filename) {
+  await downloadWorker;
+  if (navigator.serviceWorker?.controller) {
+    const url = new URL('./_download/' + crypto.randomUUID() + '/' + filename, location.href);
+    try {
+      const cache = await caches.open(downloadCacheName);
+      await cache.put(url, new Response(blob, {headers: {
+        'Content-Type': 'application/octet-stream',
+        'Content-Disposition': 'attachment; filename="' + filename + '"',
+        'Cache-Control': 'no-store',
+        'X-Download-Created': String(Date.now()),
+      }}));
+      return url.href;
+    } catch (error) {
+      console.warn('Download cache unavailable', error);
+    }
+  }
+  return URL.createObjectURL(new Blob([blob], {type:'application/octet-stream'}));
+}
+
 function scheduleDownload(scene,draft) {
   const format=selectedFormat;
   const key=scene && format ? JSON.stringify([
@@ -814,7 +849,7 @@ function scheduleDownload(scene,draft) {
   clearTimeout(downloadTimer);
   const link=$('readyDownload');
   const previous=link.getAttribute('href');
-  if (previous) URL.revokeObjectURL(previous);
+  discardDownload(previous);
   link.removeAttribute('href');
   link.hidden=true;
   $('exportStatus').textContent=key?'Подготавливаем файл…':'';
@@ -840,8 +875,13 @@ async function prepareDownload(format,scene,key) {
       filename=format==='home'?'otkrytka-A4.pdf':'otkrytka-A6-CMYK.pdf';
     }
     if (downloadKey!==key) return;
+    const url=await makeDownloadUrl(blob,filename);
+    if (downloadKey!==key) {
+      discardDownload(url);
+      return;
+    }
     const link=$('readyDownload');
-    link.href=URL.createObjectURL(blob);
+    link.href=url;
     link.download=filename;
     link.hidden=false;
     $('exportStatus').textContent='';
