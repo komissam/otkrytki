@@ -30,7 +30,7 @@ body{background:#fafafa}header{border-color:#dedede;padding-top:22px;padding-bot
   .preview.crop-preview .ranges label {display:grid;grid-template-columns:112px minmax(0,1fr);min-height:32px}
   .preview.crop-preview .ranges input {margin:0;min-width:0}
 }
-</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span> Открытка</div><div class="tag">Зима 2027</div></header><main><div class="intro"><h1>Подарите немного тепла</h1><p>Создайте свою новогоднюю открытку: выберите оформление, добавьте любимое фото и свои слова</p></div><div class="gallery" id="gallery" aria-label="Дизайн открытки"></div><p id="loading" role="status">Загружаем открытки…</p><div class="workspace"><div class="preview"><div class="preview-top"><span>ПРЕДПРОСМОТР</span><span>А6 | 105 × 148 мм</span></div><canvas id="preview" width="1050" height="1480" aria-label="Ваша открытка"></canvas><p>На экране показан готовый размер без вылетов</p></div><div class="panel"><section><h2>Оформление</h2><div class="modes" id="modes"></div><h2 style="margin-top:17px">Цветовая палитра</h2><div class="swatches" id="swatches"></div></section><section id="photoSection"><h2>Фотографии</h2><div class="slots hidden" id="photoSlots"></div><label class="upload" for="file"><span id="uploadLabel">Выбрать фото</span><input type="file" id="file" accept="image/*"></label><p class="hint" id="photoHint">Фото остаётся только на вашем устройстве</p><div class="ranges hidden" id="ranges"><label>Масштаб <input id="zoom" type="range" min="1" max="3" step=".01" value="1"></label><label>По горизонтали <input id="panX" type="range" min="-1" max="1" step=".01" value="0"></label><label>По вертикали <input id="panY" type="range" min="-1" max="1" step=".01" value="0"></label></div></section><section id="textSection"><h2>Текст открытки</h2><div id="greetingFields"><div class="field" id="headingField"><label for="heading">Заголовок</label><input id="heading" aria-describedby="headingStatus" value="С Новым годом!"><p class="hint msg" id="headingStatus" role="status" hidden></p></div><div class="field" id="messageField"><div class="row"><label for="message">Пожелание</label><span class="char-count" id="messageCount"></span></div><textarea id="message" aria-describedby="messageCount" maxlength="150"></textarea></div></div><div class="field" id="monthField"><label for="month">Месяц</label><input id="month" maxlength="16" value="декабрь"></div><div class="field" id="yearField"><label for="year">Год</label><input id="year" maxlength="8" value="2027" placeholder="Оставьте пустым, чтобы скрыть"></div><div class="field" id="recipientField"><label for="recipient">Кому</label><input id="recipient" maxlength="24"></div><div class="field" id="dateField"><label id="dateLabel" for="date">Дата</label><input id="date" maxlength="19"><select id="dateChoice" class="hidden"><option value="01 01 27">01 01 27</option><option value="31 12 26">31 12 26</option></select></div><div class="field" id="signatureField"><label for="signature">Подпись</label><input id="signature" maxlength="65" placeholder="Оставьте пустым, чтобы скрыть"></div><div class="field" id="sheepGreetingField"><label for="sheepGreeting">Надпись</label><input id="sheepGreeting" value="Счастливого Нового года!" maxlength="55"></div><p class="msg" id="textStatus" role="status"></p></section><section><h2>Сохранить открытку</h2><button class="export" data-export="web"><div><strong>PNG</strong><small>Для отправки в мессенджере</small></div><span class="download-icon" aria-hidden="true"></span></button><button class="export" data-export="home"><div><strong>Распечатать дома / в копицентре</strong><small>PDF · лист А4 · CMYK · метки реза</small></div><span class="download-icon" aria-hidden="true"></span></button><button class="export" data-export="print"><div><strong>Распечатать в копицентре</strong><small>PDF · А6 · CMYK</small></div><span class="download-icon" aria-hidden="true"></span></button><p class="hint">Для домашней печати выберите масштаб 100%</p><p class="hint" id="savePhotoHint"></p><p class="msg" id="exportStatus" role="status"></p><a class="export ready-download" id="readyDownload" hidden>Скачать готовый файл <span class="download-icon" aria-hidden="true"></span></a></section></div></div><details class="foot"><summary>Как обрабатываются данные</summary><p>Фото и текст открытки обрабатываются в вашем браузере и не отправляются на сервер. Готовый файл сохраняется на вашем устройстве. Сайт размещён на GitHub Pages. GitHub сохраняет IP-адреса посетителей в целях безопасности. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Политика конфиденциальности GitHub</a></p></details></main><!--
+</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span> Открытка</div><div class="tag">Зима 2027</div></header><main><div class="intro"><h1>Подарите немного тепла</h1><p>Создайте свою новогоднюю открытку: выберите оформление, добавьте любимое фото и свои слова</p></div><div class="gallery" id="gallery" aria-label="Дизайн открытки"></div><p id="loading" role="status">Загружаем открытки…</p><div class="workspace"><div class="preview"><div class="preview-top"><span>ПРЕДПРОСМОТР</span><span>А6 | 105 × 148 мм</span></div><canvas id="preview" width="1050" height="1480" aria-label="Ваша открытка"></canvas><p>На экране показан готовый размер без вылетов</p></div><div class="panel"><section><h2>Оформление</h2><div class="modes" id="modes"></div><h2 style="margin-top:17px">Цветовая палитра</h2><div class="swatches" id="swatches"></div></section><section id="photoSection"><h2>Фотографии</h2><div class="slots hidden" id="photoSlots"></div><label class="upload" for="file"><span id="uploadLabel">Выбрать фото</span><input type="file" id="file" accept="image/*"></label><p class="hint" id="photoHint">Фото остаётся только на вашем устройстве</p><div class="ranges hidden" id="ranges"><label>Масштаб <input id="zoom" type="range" min="1" max="3" step=".01" value="1"></label><label>По горизонтали <input id="panX" type="range" min="-1" max="1" step=".01" value="0"></label><label>По вертикали <input id="panY" type="range" min="-1" max="1" step=".01" value="0"></label></div></section><section id="textSection"><h2>Текст открытки</h2><div id="greetingFields"><div class="field" id="headingField"><label for="heading">Заголовок</label><input id="heading" aria-describedby="headingStatus" value="С Новым годом!"><p class="hint msg" id="headingStatus" role="status" hidden></p></div><div class="field" id="messageField"><div class="row"><label for="message">Пожелание</label><span class="char-count" id="messageCount"></span></div><textarea id="message" aria-describedby="messageCount" maxlength="150"></textarea></div></div><div class="field" id="monthField"><label for="month">Месяц</label><input id="month" maxlength="16" value="декабрь"></div><div class="field" id="yearField"><label for="year">Год</label><input id="year" maxlength="8" value="2027" placeholder="Оставьте пустым, чтобы скрыть"></div><div class="field" id="recipientField"><label for="recipient">Кому</label><input id="recipient" maxlength="24"></div><div class="field hidden" id="treeNoteField"><label for="treeNote">Надпись под поздравлением</label><input id="treeNote" maxlength="70" placeholder="Оставьте пустым, чтобы скрыть"></div><div class="field" id="dateField"><label id="dateLabel" for="date">Дата</label><input id="date" maxlength="19"><select id="dateChoice" class="hidden"><option value="01 01 27">01 01 27</option><option value="31 12 26">31 12 26</option></select></div><div class="field" id="signatureField"><label for="signature">Подпись</label><input id="signature" maxlength="65" placeholder="Оставьте пустым, чтобы скрыть"></div><div class="field" id="sheepGreetingField"><label for="sheepGreeting">Надпись</label><input id="sheepGreeting" value="Счастливого Нового года!" maxlength="55"></div><p class="msg" id="textStatus" role="status"></p></section><section><h2>Сохранить открытку</h2><button class="export" data-export="web"><div><strong>PNG</strong><small>Для отправки в мессенджере</small></div><span class="download-icon" aria-hidden="true"></span></button><button class="export" data-export="home"><div><strong>Распечатать дома / в копицентре</strong><small>PDF · лист А4 · CMYK · метки реза</small></div><span class="download-icon" aria-hidden="true"></span></button><button class="export" data-export="print"><div><strong>Распечатать в копицентре</strong><small>PDF · А6 · CMYK</small></div><span class="download-icon" aria-hidden="true"></span></button><p class="hint">Для домашней печати выберите масштаб 100%</p><p class="hint" id="savePhotoHint"></p><p class="msg" id="exportStatus" role="status"></p><a class="export ready-download" id="readyDownload" hidden>Скачать готовый файл <span class="download-icon" aria-hidden="true"></span></a></section></div></div><details class="foot"><summary>Как обрабатываются данные</summary><p>Фото и текст открытки обрабатываются в вашем браузере и не отправляются на сервер. Готовый файл сохраняется на вашем устройстве. Сайт размещён на GitHub Pages. GitHub сохраняет IP-адреса посетителей в целях безопасности. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Политика конфиденциальности GitHub</a></p></details></main><!--
 STIXGeneral glyph outlines from STIX Fonts, copyright 2001–2010 STI Pub Companies. Portions copyright 1998–2003 MicroPress, Inc.; portions copyright 1990 Elsevier, Inc.
 Licensed under SIL Open Font License 1.1: https://openfontlicense.org/open-font-license-official-text/
 Project: https://www.stixfonts.org/
@@ -102,6 +102,8 @@ const pt = W / 314.646;
 const textDefault = 'Пусть новый год будет полон радости, тепла и прекрасных моментов. Счастья вам и вашим близким!';
 const regular = 'STIXGeneral';
 const script = 'MartinascriptC';
+const treeNoteDefault = 'я тебя люблю';
+const treeNoteBaseline = 140.8145;
 
 const designs = [
   {
@@ -127,11 +129,11 @@ const designs = [
   { name:'Merry Christmas', variants:[{pages:[40,41,42,43,44,45]}], colors:['Бордовый','Синий','Красный','Зелёный','Розовый','Голубой'], fields:['heading','message','date'] },
   { name:'Бантики', variants:[{pages:[46,47,48,49,50]}], colors:['Кремовый','Синий','Красный','Зелёный','Розовый'], fields:['recipient'] },
   { name:'Новогодняя дата', variants:[{pages:[51,52]}], colors:['Красный','Синий'], fields:['date','recipient','message'] },
-  { name:'Ёлочка', variants:[{pages:[53,54,55,56]}], colors:['Кремовый','Бордовый','Розовый','Голубой'], fields:['recipient'] },
+  { name:'Ёлочка', variants:[{pages:[53,54,55,56]}], colors:['Кремовый','Бордовый','Розовый','Голубой'], fields:['recipient','treeNote'] },
   { name:'Козочки', variants:[{pages:[57,59,65]}], colors:['Кремовый','Розовый','Бордовый'], fields:['sheepGreeting'] },
   { name:'Четыре козы', variants:[{pages:[58,60]}], colors:['Кремовый','Розовый'], fields:['message','signature'] },
 ];
-const fieldKeys = ['heading','message','year','month','recipient','date','signature','sheepGreeting'];
+const fieldKeys = ['heading','message','year','month','recipient','date','signature','sheepGreeting','treeNote'];
 const artImages = new Map();
 
 function loadArt(page, foreground = false) {
@@ -171,6 +173,7 @@ function newDraft(_, index = 0) {
     year: '2027', month: 'декабрь',
     recipient: index === 6 ? 'Дорогая подруга' : 'мамуля',
     sheepGreeting: 'Счастливого Нового года!',
+    treeNote: treeNoteDefault,
     date: index === 6 ? '01 01 27' : '31/12/2026',
     signature: index === 3 ? 'С любовью, Алексею от Маргоши' : 'С любовью, Маргоше от Маши',
     photos: Array.from({length:4}, () => ({ image:null, zoom:1, x:0, y:0 })),
@@ -281,6 +284,7 @@ function getScene(designIndex, draft) {
   const errors = [];
   const textItems = [];
   let headingError = '';
+  let replaceTreeNote = false;
   function add(text, font, size, x, y, color, limit, alignment) {
     if (measure(text, font, size) > limit || [...text].some(ch => !assets.glyphs[font][ch])) {
       errors.push('Сократите текст или уберите неподдерживаемые символы');
@@ -334,7 +338,23 @@ function getScene(designIndex, draft) {
     if (designIndex === 5 || designIndex === 7) {
       const name=draft.recipient.trim();
       const phrase=name?'С Новым годом, '+name+'!':'С Новым годом!';
-      add(phrase,gogol,fields.recipient.tm[0]*pt,250,y('recipient'),color('recipient'),402);
+      const shortSize=fields.recipient.tm[0]*pt;
+      const isLong=measure(phrase,gogol,shortSize)>402;
+      if (isLong) {
+        const firstBaseline=(436.535-(designIndex===5 ? 169.9961 : 147.7109))*pt;
+        add('С Новым годом,',gogol,20*pt,250,firstBaseline,color('recipient'),402);
+        add(name+'!',gogol,20*pt,250,firstBaseline+15*pt,color('recipient'),402);
+      } else {
+        add(phrase,gogol,shortSize,250,y('recipient'),color('recipient'),402);
+      }
+      if (designIndex===7) {
+        const note=draft.treeNote.trim();
+        replaceTreeNote=isLong || note!==treeNoteDefault;
+        if (replaceTreeNote) {
+          const noteBaseline=(436.535-(isLong ? 119 : treeNoteBaseline))*pt;
+          add(note,cLight,8*pt,250,noteBaseline,color('recipient'),320);
+        }
+      }
     }
     if (designIndex === 6) {
       const digitSize=fields.date.tm[0]*pt;
@@ -379,6 +399,7 @@ function getScene(designIndex, draft) {
 
   let i = 0;
   const items = art.items.map(item => {
+    if (item.type === 'art' && replaceTreeNote) return {...item, replaceTreeNote};
     if (item.type !== 'photo') return item;
     const photo = draft.photos[i];
     return {...item, number:++i, photo, crop:photoCrop(item,photo)};
@@ -405,8 +426,17 @@ function paint(ctx, scene, placeholders = true) {
         ctx.stroke();
       }
     } else if (item.type === 'art' || item.type === 'art-front') {
-      if (item.image) ctx.drawImage(item.image,item.x,item.y,item.w,item.h);
-      else if (item.fill) {
+      if (item.image) {
+        ctx.drawImage(item.image,item.x,item.y,item.w,item.h);
+        if (item.replaceTreeNote) {
+          // Restore the flat background behind the original caption in the screen artwork.
+          const top=(436.535-treeNoteBaseline-7)/436.535;
+          const height=12/436.535;
+          ctx.drawImage(item.image,Math.round(item.image.width*120/314.646),
+            item.image.height*top,1,item.image.height*height,
+            item.x+item.w*127/314.646,item.y+item.h*top,item.w*62/314.646,item.h*height);
+        }
+      } else if (item.fill) {
         ctx.fillStyle=cssColor(item.fill);
         ctx.fillRect(item.x,item.y,item.w,item.h);
       }
@@ -543,6 +573,7 @@ function syncControls() {
     $(key).value=draft[key];
   }
   $('dateLabel').htmlFor=activeDesign===6?'dateChoice':'date';
+  $('recipient').maxLength=activeDesign===5 || activeDesign===7 ? 48 : 24;
   $('message').maxLength=({4:115,6:108,9:125})[activeDesign]||150;
   const slots = activeDesign===2 ? 4 : activeDesign<4 ? 1 : 0;
   $('photoSection').classList.toggle('hidden',slots===0);
@@ -800,7 +831,12 @@ async function makePdf(kind,scene) {
         const bytes=data ? Uint8Array.from(atob(data),character=>character.charCodeAt(0)) : undefined;
         append(resolve(header),bytes);
       }
-      const stream=encoder.encode(item.type==='art-front'?artwork.foreground:artwork.ops);
+      let vectorArt=item.type==='art-front'?artwork.foreground:artwork.ops;
+      if (item.replaceTreeNote) {
+        // The original caption is outlined in 8 pt glyph blocks on its own baseline.
+        vectorArt=vectorArt.replace(/^q\n8 0 0 -8 [-.\d]+ 140\.8145 cm\n[\s\S]*?\nQ\n/gm,'');
+      }
+      const stream=encoder.encode(vectorArt);
       id=append('<< /Type /XObject /Subtype /Form /BBox [0 0 314.646 436.535]'+
         ' /Group << /S /Transparency /CS /DeviceCMYK >> /Resources '+resolve(artwork.resources)+
         ' /Length '+stream.length+' >>',stream);
